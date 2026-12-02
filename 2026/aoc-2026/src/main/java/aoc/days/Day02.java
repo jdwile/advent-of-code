@@ -29,6 +29,7 @@ public class Day02 implements Day {
 
     @Override
     public String part2(List<String> input) {
+        String instructionOrdering = "rvbgyo";
         String instructions = input.getFirst();
 
         Map<String, Integer> instructionCounts = new HashMap<>();
@@ -36,22 +37,14 @@ public class Day02 implements Day {
 
         int distance = 0;
         int index = 0;
-        while (!instructionCounts.isEmpty()) {
-            int destination = index;
-            boolean foundDestination = false;
-            String destinationLetter = pattern.substring(destination, destination + 1);
+        for (char c : instructionOrdering.toCharArray()) {
+            String destinationLetter = String.format("%c", c);
 
-            while (!foundDestination) {
-                if (instructionCounts.getOrDefault(destinationLetter, 0) > 0) {
-                    foundDestination = true;
-                    continue;
-                }
-
-                destination = destination - 1;
-                if (destination < 0) destination += pattern.length();
-                destinationLetter = pattern.substring(destination, destination + 1);
+            if (!instructionCounts.containsKey(destinationLetter)) {
+                continue;
             }
 
+            int destination = pattern.indexOf(c);
             distance += destination - index;
             if (destination <= index) {
                 distance += pattern.length();

@@ -1,6 +1,7 @@
 package aoc;
 
 import aoc.util.Input;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.util.ArrayList;
@@ -20,7 +21,8 @@ public final class Main {
 
     private static final int MAX_DAY = 25;
 
-    private Main() {}
+    private Main() {
+    }
 
     public static void main(String[] args) {
         List<Integer> days;

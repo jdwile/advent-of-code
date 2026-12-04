@@ -4,7 +4,9 @@ import aoc.Day;
 import aoc.util.Input;
 import aoc.util.Pair;
 
-import java.util.*;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 public class Day03 implements Day {
 
@@ -17,7 +19,7 @@ public class Day03 implements Day {
 
         for (Pair<Integer, Integer> leftCorner : grid.keySet()) {
             int y = leftCorner.getSecond();
-            for (int x = leftCorner.getFirst(); x <= MAX_X; x++) {
+            for (int x = leftCorner.getFirst() + 1; x <= MAX_X; x++) {
                 Pair<Integer, Integer> rightCorner = Pair.from(x, y);
                 if (rightCorner.equals(leftCorner)) continue;
                 if (!grid.containsKey(rightCorner)) continue;
@@ -29,7 +31,7 @@ public class Day03 implements Day {
                 if (!grid.containsKey(bottomLeftCorner)) continue;
                 if (!grid.containsKey(bottomRightCorner)) continue;
 
-                squareCount += 1;
+                squareCount++;
             }
         }
 
@@ -42,10 +44,10 @@ public class Day03 implements Day {
         int MAX_X = input.getFirst().length();
         int MAX_Y = input.size();
 
-        Set<Set<Pair<Integer, Integer>>> squareSet = new HashSet<>();
+        int squareCount = 0;
 
         for (Pair<Integer, Integer> leftCorner : grid.keySet()) {
-            for (int x = leftCorner.getFirst(); x <= MAX_X; x++) {
+            for (int x = leftCorner.getFirst() + 1; x <= MAX_X; x++) {
                 for (int y = leftCorner.getSecond(); y <= MAX_Y; y++) {
                     Pair<Integer, Integer> rightCorner = Pair.from(x, y);
                     if (rightCorner.equals(leftCorner)) continue;
@@ -60,12 +62,11 @@ public class Day03 implements Day {
                     if (!grid.containsKey(bottomLeftCorner)) continue;
                     if (!grid.containsKey(bottomRightCorner)) continue;
 
-                    Set<Pair<Integer, Integer>> cornerSet = new HashSet<>(Set.of(leftCorner, rightCorner, bottomLeftCorner, bottomRightCorner));
-                    squareSet.add(cornerSet);
+                    squareCount++;
                 }
             }
         }
 
-        return "" + squareSet.size();
+        return "" + squareCount;
     }
 }

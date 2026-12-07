@@ -31,6 +31,17 @@
             <artifactId>combinatoricslib3</artifactId>
             <version>3.4.0</version>
         </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.30</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>tools.aqua</groupId>
+            <artifactId>z3-turnkey</artifactId>
+            <version>5.3.3</version>
+        </dependency>
     </dependencies>
 
     <build>
